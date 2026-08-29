@@ -253,3 +253,13 @@ Aplikasi web didesain dengan konsep **Rich Aesthetics** dan **Dark Mode** modern
 *   Palet warna elegan: Latar belakang gelap premium (`#0b0c10`), warna aksen oranye menyala (`#ff5722` / `#fb923c`), serta detail kartu berdesain *glassmorphism*.
 *   Responsif: Dapat diakses dengan nyaman di perangkat mobile maupun desktop.
 *   Interaksi dinamis: Efek hover halus pada kartu makanan, micro-animations pada spin pemuatan data, dan visualisasi chart interaktif pada dashboard Admin & Seller.
+
+
+## Dokumentasi
+
+<img width="1919" height="857" alt="image" src="https://github.com/user-attachments/assets/bce160d4-45c3-4016-81c5-612b7039290e" />
+
+
+
+<img width="1917" height="856" alt="image" src="https://github.com/user-attachments/assets/8eadfde4-f384-44c1-8397-2bbc8ce1281d" />
+
