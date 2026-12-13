@@ -94,11 +94,19 @@ const RestaurantDashboard = () => {
   const [profileFormAddress, setProfileFormAddress] = useState('');
   const [profileFormLatitude, setProfileFormLatitude] = useState('');
   const [profileFormLongitude, setProfileFormLongitude] = useState('');
-  const [profileFormImageUrl, setProfileFormImageUrl] = useState('');
   const [profileFormImageFile, setProfileFormImageFile] = useState(null);
+  const [profileFormImagePreview, setProfileFormImagePreview] = useState('');
   const [profileLocationLoading, setProfileLocationLoading] = useState(false);
   const [profileFormLoading, setProfileFormLoading] = useState(false);
   const [profileFormError, setProfileFormError] = useState('');
+
+  useEffect(() => {
+    if (!profileFormImageFile) return undefined;
+
+    const previewUrl = URL.createObjectURL(profileFormImageFile);
+    setProfileFormImagePreview(previewUrl);
+    return () => URL.revokeObjectURL(previewUrl);
+  }, [profileFormImageFile]);
 
   const openEditProfileModal = () => {
     if (!restaurant) return;
@@ -108,8 +116,8 @@ const RestaurantDashboard = () => {
     setProfileFormAddress(restaurant.address || '');
     setProfileFormLatitude(restaurant.latitude ?? '');
     setProfileFormLongitude(restaurant.longitude ?? '');
-    setProfileFormImageUrl(restaurant.image_url || '');
     setProfileFormImageFile(null);
+    setProfileFormImagePreview(restaurant.image_url || '');
     setProfileFormError('');
     setIsProfileModalOpen(true);
   };
@@ -152,8 +160,6 @@ const RestaurantDashboard = () => {
 
     if (profileFormImageFile) {
       formData.append('image', profileFormImageFile);
-    } else {
-      formData.append('image_url', profileFormImageUrl || '');
     }
 
     try {
@@ -2890,7 +2896,7 @@ const RestaurantDashboard = () => {
                   />
                 </div>
 
-                <div>
+                <div className="sm:col-span-2">
                   <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1.5">
                     Upload Restaurant Photo
                   </label>
@@ -2900,20 +2906,18 @@ const RestaurantDashboard = () => {
                     onChange={(e) => setProfileFormImageFile(e.target.files[0])}
                     className="w-full min-w-0 text-xs text-gray-400 file:mr-2 file:rounded-xl file:border-0 file:bg-white/5 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-white file:cursor-pointer hover:file:bg-white/10"
                   />
-                </div>
-
-                <div>
-                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1.5">
-                    Image URL Link
-                  </label>
-                  <input
-                    type="text"
-                    value={profileFormImageUrl}
-                    onChange={(e) => setProfileFormImageUrl(e.target.value)}
-                    disabled={!!profileFormImageFile}
-                    placeholder="e.g. https://images.unsplash.com/photo-..."
-                    className="w-full px-3.5 py-2.5 bg-[#1e202b]/60 border border-white/5 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-orange-500/50 transition-all text-xs disabled:opacity-50"
-                  />
+                  {profileFormImagePreview && (
+                    <div className="mt-3 flex items-center gap-3 rounded-xl border border-white/5 bg-[#1e202b]/60 p-2.5">
+                      <img
+                        src={profileFormImagePreview}
+                        alt="Restaurant photo preview"
+                        className="h-20 w-28 rounded-lg object-cover"
+                      />
+                      <span className="min-w-0 truncate text-xs text-gray-400">
+                        {profileFormImageFile?.name || 'Foto restoran saat ini'}
+                      </span>
+                    </div>
+                  )}
                 </div>
               </div>
 

@@ -129,15 +129,12 @@ class RestaurantController extends Controller
             'latitude' => 'nullable|required_with:longitude|numeric|between:-90,90',
             'longitude' => 'nullable|required_with:latitude|numeric|between:-180,180',
             'image' => 'nullable|image|max:10240', // 10MB limit
-            'image_url' => 'nullable|string|max:500',
         ]);
 
         $imageUrl = $restaurant->image_url;
         if ($request->hasFile('image')) {
             $path = $request->file('image')->store('restaurants', 'public');
             $imageUrl = asset('storage/' . $path);
-        } elseif ($request->has('image_url') && !empty($request->image_url)) {
-            $imageUrl = $request->image_url;
         }
 
         $restaurant->update([
